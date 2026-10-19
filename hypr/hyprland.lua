@@ -36,7 +36,7 @@ hl.on("hyprland.start", function()
         if window.class == "AmneziaVPN" or window.initial_class == "AmneziaVPN" then
             hl.dispatch(hl.dsp.window.move({
                 window = window,
-                workspace = "4",
+                workspace = "10",
                 follow = false,
             }))
 
