@@ -62,10 +62,9 @@ hl.on("hyprland.start", function()
     if hl.get_monitor("DP-2") ~= nil then
         hl.exec_cmd("chromium", { workspace = "2 silent" })
         hl.exec_cmd("Telegram", { workspace = "3 silent" })
-        hl.exec_cmd("AmneziaVPN", { workspace = "4 silent" })
-    else
-        hl.exec_cmd("env QT_QPA_PLATFORM=xcb QT_QUICK_BACKEND=software AmneziaVPN", { workspace = "4 silent" })
     end
+        hl.exec_cmd("AmneziaVPN", { workspace = "10 silent" })
+    hl.exec_cmd("hyprpm reload -n")
 end)
 
 -- #############################
