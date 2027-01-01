@@ -77,10 +77,23 @@ hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
 
 -- For nvidia
-hl.env("LIBVA_DRIVER_NAME", "nvidia")
-hl.env("__GLX_VENDOR_LIBRARY_NAME", "nvidia")
-hl.env("__GL_VRR_ALLOWED", "1")
-hl.env("WLR_DRM_NO_ATOMIC", "1")
+local function has_nvidia()
+    local f = io.open("/proc/driver/nvidia/version", "r")
+    if f then
+        f:close()
+        return true
+    end
+    return false
+end
+
+local nvidia = has_nvidia()
+
+if nvidia then
+    hl.env("LIBVA_DRIVER_NAME", "nvidia")
+    hl.env("__GLX_VENDOR_LIBRARY_NAME", "nvidia")
+    hl.env("GBM_BACKEND", "nvidia-drm")
+    hl.env("__GL_VRR_ALLOWED", "1")
+end
 
 hl.config({
     cursor = {
@@ -412,7 +425,7 @@ hl.window_rule({
 
 hl.window_rule({
     name = "AmneziaVPN",
-    workspace = "unset",
+    workspace = "10 silent",
     match = {
         class = "^(AmneziaVPN)$",
         float = true,
